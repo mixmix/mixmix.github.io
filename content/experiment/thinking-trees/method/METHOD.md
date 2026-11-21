@@ -35,7 +35,7 @@ From the Claude Code sub-agents docs:
 12. Restate the rules in every delegation prompt, because fresh children don't inherit them.
 13. Keep depth at 2-3. Each level adds cost and one more summary that can lose detail.
 14. Use cheaper models on exploratory leaves, and a stronger one for the root and for leaves that edit.
-15. (S) Optional dead-ends ledger: append-only, negative results only, read by children before they start.
+15. (S) Optional dead-ends ledger: append-only, negative results only, structured fields, a verified/hint split, a replayable witness for verified entries, expiry and random re-tests. It shifts the prior, it does not delete branches. See [LEDGER_PRIOR_ART.md](LEDGER_PRIOR_ART.md).
 
 ## Why these rules
 

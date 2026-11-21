@@ -6,6 +6,8 @@ Status key: open = nobody has tested it for LLM trees. Everything here is a prop
 
 ## 1. Direction: a shared dead-end ledger, and then distributed invalidation
 
+Prior-art follow-up: [LEDGER_PRIOR_ART.md](LEDGER_PRIOR_ART.md) (four layer-3 agents). Its main result is that the whole idea hinges on the witness: a cheap, replayable check. Without one an entry is a hint and the ledger is a soft prior. It also found that reasoning dead ends (model: nogood learning) and physical sensor bounds (model: data assimilation) are two different ledgers, and the fridge-as-balloon idea fits the second.
+
 ### Why this one
 Of everything in the survey, a shared record of what has been ruled out has the best ratio of value to risk:
 - It was raised by 7 of 13 agents under different names (stigmergy, octopus commissure, blackboard, kandev task records, pointers, the ledger itself).
@@ -66,6 +68,11 @@ Each lists the agents that raised it. "Weakest area" means the survey found litt
 8. Do same-family siblings share errors, making cross-sibling agreement weaker than it looks? Raised by verify.
 9. Does nearest-wins scope precedence hold for a thinking tree where the narrow child has the least global context? Raised by agents-md. Partly answered by the scope/authority split, not tested.
 10. Is the Kim et al. "validation bottleneck" effect real once controls are applied? Verify found it not significant.
+11. What is the cheapest replayable witness for a fuzzy failure ("approach X didn't work"), and how often can it be checked mechanically? Raised by nogoods, assimilation, trust, failure-memory (all four).
+12. What re-test rate for sampled negative claims keeps hidden false negatives affordable when the poisoned fraction is unknown? Raised by trust.
+13. What stands in for ground truth to compute source reliability in a task space, and what does a denial test cost relative to what it saves? Raised by assimilation.
+14. Does a small, expiring, evidence-linked ledger save more cost than a stale entry costs by wrongly blocking a viable path? No measured saving for a dead-end ledger was found. Raised by failure-memory.
+15. How should a planner combine sensor-derived physical bounds (assimilation-like) with a reasoning ledger (nogood-like)? Raised by the root from the prior-art split; no agent tested it.
 
 ## 3. Experiments
 
@@ -83,8 +90,13 @@ Each is small. "Pass" says what result would change the method.
 | E8 | Verifier family: same-family vs different-family verifier child | Detection of seeded errors and false successes | Different-family catches more |
 | E9 | Best-of-N baseline vs a two-level tree on an open-ended question | Quality per token | Tree wins only when branches are scored by something grounded |
 | E10 | Conformity: does a negative-only ledger still bias siblings? | Diversity of approaches tried | No measurable narrowing beyond the avoided dead ends |
+| E11 | Witness cost: take a set of real failed approaches from past runs and try to write a replayable witness for each | Share with a mechanical witness; cost to write and replay it | A useful share has a cheap witness, else the ledger stays a soft prior |
+| E12 | Admission policy: ledger with all entries vs verified-only vs verified plus marked hints | Accuracy and cost; harm from wrong entries (the memory-management paper found adding everything cut accuracy 4-12 points, verified-only was best) | Verified-only or tiered beats admit-all on this setup |
+| E13 | Denial test: re-run sampled tasks with one ledger source hidden | Marginal cost saved or misled per source | Per-source impact is measurable and varies enough to weight by it |
+| E14 | Re-test rate: seed a known fraction of false negatives and vary the random replay rate | Hidden false negatives caught per re-test cost | A rate exists that keeps harm bounded at a plausible poisoned fraction |
+| E15 | Independence: entries from one model/prompt group vs several | Whether agreement from same-group sources over-trusts a shared error | Weighting by independent group beats counting entries |
 
-Suggested order: E1 and E2 first, since they test the two main v2 additions; E3 before any ledger is trusted; E4 before the distributed idea goes further.
+Suggested order: E4 and E11 first, since the prior-art survey says everything hinges on a cheap witness; then E1 and E2 (the two main v2 additions); E3 and E12 before any ledger is trusted; E13-E15 only once a ledger exists to measure. The physical-sensor leg should wait until the reasoning ledger has shown a saving.
 
 ## 4. Caveat
 Several survey sources were seen only as abstracts or search snippets and no source has been opened by the root. Before building on a specific number, open the paper.
